@@ -158,7 +158,7 @@ export default function LandingScreen({ onContinue }) {
             <li>You can provide informed consent and do not consider yourself a vulnerable adult.</li>
             <li>You do not have any conditions which may be made worse by flashing lights or visual effects.</li>
             <li>You are a neurosurgery attending or resident, or pre-residency doctor or medical student with prior exposure to neurosurgery.</li>
-            <li>You have seen at least one endoscopic transsphenoidal pituitary operation.</li>
+            <li>You have not seen a complete endoscopic transsphenoidal pituitary operation.</li>
           </ol>
 
           {/* Benefits & risks */}
@@ -192,17 +192,13 @@ export default function LandingScreen({ onContinue }) {
           <p style={{ margin: 0 }}>
             As a baseline, we will ask you a bit about yourself including your age, biological sex, and level
             of experience. We will also ask you some short personality-based questions as personality has been
-            linked to trust. You will then be shown 6 videos, each lasting 5 seconds. At the end of each video,
-            you will be asked to draw an outline of the sella.
-          </p>
-          <p style={{ margin: "8px 0 0 0" }}>
-            You will then be shown the same 6 videos, this time with an AI prediction of the anatomy overlaid
-            onto the video. You will be again asked to draw an outline of the sella, but this time will have
-            the ability to toggle the AI prediction on or off. Whether you toggle the AI prediction on is up to you. At the end
+            linked to trust. You will then be shown 6 videos, each lasting 5 seconds, these videos have a blue overlay which depicts where the AI expects the sella turcica to be. 
+            At the end of each video, you will be asked to draw an outline of the sella, and will have the ability to toggle the AI prediction on or off. Whether you toggle the AI prediction on is up to you. At the end
             of each annotation, you will be asked 3 short questions about your level of trust in the AI.
           </p>
+
           <p style={{ margin: "8px 0 0 0" }}>
-            The whole study should take you approximately 20 minutes (1 minute to annotate each video + 8
+            The whole study should take you approximately 10 minutes (1 minute to annotate each video + 4
             minutes to complete the surveys). For the best experience, this study should be completed on a
             desktop or laptop computer. You will not be able to return to the same point in the study again, so
             please make sure you have enough time to complete the study before starting.

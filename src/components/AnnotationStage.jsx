@@ -134,18 +134,18 @@ export default function AnnotationStage({
       {/* Drawing */}
       <Layer>
         {/* Ground Truth */}
-        {gtPolyPoints.length >= 4 && (
-          <Group listening={false}>
-            <Line
-              points={gtPolyPoints}
-              closed
-              stroke={gtStroke}
-              strokeWidth={2}
-              lineJoin="round"
-              lineCap="round"
-            />
-          </Group>
+        {gtPolyPoints && gtPolyPoints.length > 0 && (
+          <Line
+            points={gtPolyPoints}
+            stroke="#22c55e"   // normal green
+            strokeWidth={4}
+            closed={false}     // we'll close by repeating the first point in the array if needed
+            lineCap="round"
+            lineJoin="round"
+            tension={0.25} 
+          />
         )}
+
 
         {/* AI SELLA */}
         {aiShown && aiSellaPolyPoints.length >= 6 && (

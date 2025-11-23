@@ -48,7 +48,7 @@ export default function WelcomeScreen({ onContinue }) {
             animation: "fadeIn 600ms 500ms ease both",
           }}
         >
-          Let’s start by collecting some information about you
+          Let's start by collecting some information about you!
         </div>
       </div>
     </div>

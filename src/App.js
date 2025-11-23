@@ -7,11 +7,9 @@ import StudyScreen from "./screens/StudyScreen";
 import TutorialScreen from "./screens/TutorialScreen";
 import CompleteScreen from "./screens/CompleteScreen";
 
-
 const EMAIL_KEY = "study_email";
 
 export default function App() {
-  // Flow: landing -> welcome -> survey -> study -> complete
   const [screen, setScreen] = React.useState("landing");
   const [email, setEmail] = React.useState(() => {
     try {
@@ -21,8 +19,13 @@ export default function App() {
     }
   });
 
+  // 🔹 NEW: total points for the game
+  const [totalPoints, setTotalPoints] = React.useState(0);
+
+  const [orderVariant, setOrderVariant] = React.useState("native"); // "native" | "reverse"
+
+
   const handleLandingContinue = ({ email }) => {
-    // Persist email locally (only sent to server at survey submit)
     try {
       localStorage.setItem(EMAIL_KEY, email);
     } catch {}
@@ -31,7 +34,6 @@ export default function App() {
   };
 
   const handleSurveyStartStudy = () => {
-    // SurveyScreen should have posted to the sheet already; clear local email now
     try {
       localStorage.removeItem(EMAIL_KEY);
     } catch {}
@@ -39,41 +41,86 @@ export default function App() {
     setScreen("tutorial");
   };
 
+  const handleTutorialComplete = () => {
+    const variant = Math.random() < 0.5 ? "native" : "reverse";
+    setOrderVariant(variant);
+    setScreen("study");
+  };
+
+  const handleStudyComplete = () => {
+    // Clear our local storage
+    try {
+      localStorage.clear();
+    } catch {}
+
+    // Clear session storage (just in case)
+    try {
+      sessionStorage.clear();
+    } catch {}
+
+    // Best-effort clear cookies for this domain
+    try {
+      if (document && document.cookie) {
+        document.cookie.split(";").forEach((c) => {
+          const trimmed = c.replace(/^ +/, "");
+          const eqPos = trimmed.indexOf("=");
+          const name = eqPos > -1 ? trimmed.substr(0, eqPos) : trimmed;
+          document.cookie = `${name}=;expires=${new Date(0).toUTCString()};path=/`;
+        });
+      }
+    } catch {}
+
+    setScreen("complete");
+  };
+
+
   return (
     <div
       style={{
         width: "100vw",
-        height: "100svh", // better than 100vh on mobile
+        height: "100svh",
         margin: 0,
         padding: 0,
         overflow: "hidden",
-        fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
+        fontFamily:
+          "system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
         position: "relative",
         background: "#000",
       }}
     >
-      {screen === "landing"  && <LandingScreen onContinue={handleLandingContinue} />}
+      {screen === "landing" && (
+        <LandingScreen onContinue={handleLandingContinue} />
+      )}
 
-      {screen === "welcome"  && (
+      {screen === "welcome" && (
         <WelcomeScreen onContinue={() => setScreen("survey")} />
       )}
 
-      {screen === "survey"   && (
+      {screen === "survey" && (
         <SurveyScreen
-          emailPrefill={email}            // read-only display + submit to sheet
+          emailPrefill={email}
           onStartStudy={handleSurveyStartStudy}
         />
       )}
-      
+
       {screen === "tutorial" && (
-        <TutorialScreen onComplete={() => setScreen("study")} />
+        <TutorialScreen onComplete={handleTutorialComplete} />
       )}
 
-      {screen === "study"    && (
-        <StudyScreen onComplete={() => setScreen("complete")} />
+      {screen === "study" && (
+        <StudyScreen
+          onComplete={handleStudyComplete}   // we'll define this below
+          onScoreChange={setTotalPoints}
+          orderVariant={orderVariant}        // NEW
+        />
       )}
 
-      {screen === "complete" && <CompleteScreen />}
+      {screen === "complete" && (
+        <CompleteScreen
+          // 🔹 NEW: pass total points into final screen
+          totalPoints={totalPoints}
+        />
+      )}
     </div>
   );
 }
